@@ -1,0 +1,14 @@
+openapi: 3.0.3
+info:
+  title: Audit Log Service API
+  version: 0.1.0
+paths:
+  /audit:
+    get:
+      summary: List audit logs
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Add audit log entry (demo)
+      responses:
+        '200': { description: OK }

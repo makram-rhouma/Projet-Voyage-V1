@@ -1,0 +1,38 @@
+<mat-card class="max-w-2xl">
+  <h2 class="text-2xl font-semibold mb-4">Nouveau voyage</h2>
+  <form (ngSubmit)="onSubmit()" [formGroup]="form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <mat-form-field appearance="outline" class="md:col-span-2">
+      <mat-label>Destination</mat-label>
+      <input matInput formControlName="destination" placeholder="Ex: Paris" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date début</mat-label>
+      <input matInput [matDatepicker]="picker1" formControlName="from" placeholder="YYYY-MM-DD" />
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date fin</mat-label>
+      <input matInput [matDatepicker]="picker2" formControlName="to" placeholder="YYYY-MM-DD" />
+      <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+      <mat-datepicker #picker2></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="md:col-span-2">
+      <mat-label>Objectif</mat-label>
+      <input matInput formControlName="objectif" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="md:col-span-2">
+      <mat-label>Domaine d’activité</mat-label>
+      <input matInput formControlName="domaine" />
+    </mat-form-field>
+
+    <div class="md:col-span-2 flex justify-end gap-2">
+      <a mat-stroked-button color="primary" routerLink="/voyages">Annuler</a>
+      <button mat-raised-button color="accent" type="submit">Créer</button>
+    </div>
+  </form>
+</mat-card>

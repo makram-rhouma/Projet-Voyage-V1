@@ -1,0 +1,12 @@
+{
+  "/auth": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/entreprises": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/employes": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/voyages": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/matching": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/invitations-voyage": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/posts": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/forum": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/notifications": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true},
+  "/audit": {"target": "http://gateway:8080", "secure": false, "changeOrigin": true}
+}

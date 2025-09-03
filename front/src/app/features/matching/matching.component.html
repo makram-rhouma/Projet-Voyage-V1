@@ -1,0 +1,31 @@
+<mat-card class="mb-4">
+  <h2 class="text-2xl font-semibold mb-3">Matching IA</h2>
+  <div class="grid md:grid-cols-3 gap-3">
+    <mat-form-field appearance="outline">
+      <mat-label>Voyage ID</mat-label>
+      <input matInput [(ngModel)]="voyageId" placeholder="ID du voyage" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Top K</mat-label>
+      <input matInput type="number" [(ngModel)]="k" />
+    </mat-form-field>
+    <div class="flex items-end">
+      <button mat-raised-button color="primary" (click)="search()">Chercher</button>
+    </div>
+  </div>
+</mat-card>
+
+<mat-card>
+  <table mat-table [dataSource]="results" class="w-full">
+    <ng-container matColumnDef="target">
+      <th mat-header-cell *matHeaderCellDef> Voyage cible </th>
+      <td mat-cell *matCellDef="let r"> {{ r.voyageIdCible }} </td>
+    </ng-container>
+    <ng-container matColumnDef="score">
+      <th mat-header-cell *matHeaderCellDef> Score </th>
+      <td mat-cell *matCellDef="let r"> {{ r.score | number:'1.2-2' }} </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="['target','score']"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['target','score']"></tr>
+  </table>
+</mat-card>

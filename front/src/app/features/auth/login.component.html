@@ -1,0 +1,22 @@
+<div class="max-w-md space-y-4">
+  <h2 class="text-2xl font-semibold">Login</h2>
+  <div class="text-sm p-3 rounded bg-yellow-50 border border-yellow-200">
+    <p>Demo: aucune validation de mot de passe côté backend (mode démo).</p>
+    <p>Utilisez par ex. email <code>demo&#64;alpha</code>, rôle <code>EMPLOYE</code>.</p>
+  </div>
+  <form (ngSubmit)="onSubmit()" class="space-y-3">
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Email</mat-label>
+      <input matInput [(ngModel)]="email" name="email" placeholder="email" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Rôle</mat-label>
+      <mat-select [(ngModel)]="role" name="role">
+        <mat-option value="EMPLOYE">EMPLOYE</mat-option>
+        <mat-option value="ENTREPRISE_ADMIN">ENTREPRISE_ADMIN</mat-option>
+        <mat-option value="SUPER_ADMIN">SUPER_ADMIN</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-raised-button color="primary" class="w-full" type="submit">Se connecter</button>
+  </form>
+</div>

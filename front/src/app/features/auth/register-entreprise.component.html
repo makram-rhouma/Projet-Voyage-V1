@@ -1,0 +1,7 @@
+<h2>Créer une entreprise</h2>
+<form (ngSubmit)="onSubmit()" class="space-y-2 max-w-md">
+  <input class="border p-2 w-full" [(ngModel)]="raisonSociale" name="raisonSociale" placeholder="Raison sociale" />
+  <input class="border p-2 w-full" [(ngModel)]="emailAdmin" name="emailAdmin" placeholder="Email admin" />
+  <input class="border p-2 w-full" [(ngModel)]="password" name="password" placeholder="Mot de passe" type="password" />
+  <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">Créer</button>
+</form>

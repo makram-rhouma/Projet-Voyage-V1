@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const jwtInterceptor = (req, next) => {\n  const token = localStorage.getItem('accessToken');\n  if (token) {\n    req = req.clone({\n      setHeaders: {\n        Authorization: `Bearer ${token}`\n      }\n    });\n  }\n  return next(req);\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

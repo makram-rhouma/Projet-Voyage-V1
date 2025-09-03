@@ -1,0 +1,12 @@
+{
+  "name": "voyages-affaires-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:up": "docker compose -f docker/docker-compose.yml up -d --build",
+    "dev:down": "docker compose -f docker/docker-compose.yml down -v",
+    "logs": "docker compose -f docker/docker-compose.yml logs -f",
+    "seed": "docker exec -i voyages-postgres psql -U app -d postgres -f /docker-entrypoint-initdb.d/90-seed.sql",
+    "reindex": "curl -X POST http://localhost:8105/matching/reindex || true"
+  }
+}

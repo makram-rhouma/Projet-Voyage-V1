@@ -1,0 +1,50 @@
+openapi: 3.0.3
+info:
+  title: Auth Service API
+  version: 0.1.0
+paths:
+  /auth/register-entreprise:
+    post:
+      summary: Register enterprise and initial admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                raisonSociale: { type: string }
+                emailAdmin: { type: string }
+                password: { type: string }
+      responses:
+        '200':
+          description: Registered
+  /auth/login:
+    post:
+      summary: Login and obtain JWT tokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Tokens }
+  /auth/invite-employe:
+    post:
+      summary: Invite employee (ENTREPRISE_ADMIN)
+      responses:
+        '200': { description: Invited }
+  /auth/register-employe:
+    post:
+      summary: Register employee using invitation token
+      responses:
+        '200': { description: Registered }
+  /auth/refresh:
+    post:
+      summary: Refresh access token
+      responses:
+        '200': { description: Refreshed }

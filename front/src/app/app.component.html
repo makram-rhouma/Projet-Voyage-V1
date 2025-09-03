@@ -1,0 +1,27 @@
+<mat-toolbar color="primary" class="!sticky top-0 z-10">
+  <button mat-icon-button class="mr-2" aria-label="Home" routerLink="/">
+    <mat-icon>travel_explore</mat-icon>
+  </button>
+  <a mat-button routerLink="/" class="!text-white font-semibold tracking-wide">Voyages & Affaires</a>
+  <span class="flex-1"></span>
+  <a mat-button routerLink="/voyages"><mat-icon class="mr-1">flight_takeoff</mat-icon> Voyages</a>
+  <a mat-button routerLink="/matching"><mat-icon class="mr-1">handshake</mat-icon> Matching</a>
+  <a mat-button routerLink="/invitations"><mat-icon class="mr-1">mail</mat-icon> Invitations</a>
+  <a mat-button routerLink="/forum"><mat-icon class="mr-1">forum</mat-icon> Forum</a>
+  <a mat-button routerLink="/chat"><mat-icon class="mr-1">smart_toy</mat-icon> Chat</a>
+  <span class="flex-1"></span>
+  <button *ngIf="!isLogged" mat-raised-button color="accent" (click)="goLogin()">
+    <mat-icon class="mr-1">login</mat-icon>
+    Login
+  </button>
+  <div *ngIf="isLogged" class="flex items-center gap-3">
+    <span class="text-xs opacity-90 hidden sm:inline flex items-center gap-1">
+      <mat-icon class="text-sm">person</mat-icon>{{emailHint}}
+    </span>
+    <button mat-stroked-button color="warn" (click)="logout()"><mat-icon class="mr-1">logout</mat-icon> Logout</button>
+  </div>
+</mat-toolbar>
+
+<main class="p-4 max-w-6xl mx-auto">
+  <router-outlet></router-outlet>
+</main>

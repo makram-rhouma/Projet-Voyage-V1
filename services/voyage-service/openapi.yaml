@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Voyage Service API
+  version: 0.1.0
+paths:
+  /voyages:
+    post:
+      summary: Create a voyage (emits voyage.created event)
+      responses:
+        '200': { description: Created }
+    get:
+      summary: Search voyages
+      parameters:
+        - in: query
+          name: destination
+          schema: { type: string }
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        '200': { description: OK }
+  /voyages/{id}:
+    put:
+      summary: Update voyage
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Updated }
+    delete:
+      summary: Delete voyage
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '204': { description: Deleted }
+  /voyages/{id}/matches:
+    get:
+      summary: Get matches for a voyage (delegated to Matching-IA)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }

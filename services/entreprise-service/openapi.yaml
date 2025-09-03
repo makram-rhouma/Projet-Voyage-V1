@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Entreprise Service API
+  version: 0.1.0
+paths:
+  /entreprises/{id}:
+    get:
+      summary: Get entreprise by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+    put:
+      summary: Update entreprise
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Updated }
+  /entreprises/{id}/invitations:
+    post:
+      summary: Create employee invitation
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Sent }

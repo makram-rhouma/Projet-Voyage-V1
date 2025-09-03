@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: Notification Service API
+  version: 0.1.0
+paths:
+  /notifications:
+    get:
+      summary: List notifications for current user
+      responses:
+        '200': { description: OK }
+  /notifications/{id}/read:
+    post:
+      summary: Mark notification as read
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }
+  /notifications/stream:
+    get:
+      summary: Server-Sent Events stream of notifications
+      responses:
+        '200': { description: Stream }

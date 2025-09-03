@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Matching IA Service API
+  version: 0.1.0
+paths:
+  /matching/reindex:
+    post:
+      summary: Reindex matching vectors
+      responses:
+        '202': { description: Accepted }
+  /matching/voyages/{id}:
+    get:
+      summary: Get top-N matches for voyage id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }

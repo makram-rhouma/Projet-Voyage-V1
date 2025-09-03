@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Employe Service API
+  version: 0.1.0
+paths:
+  /employes/me:
+    get:
+      summary: Get current employee profile
+      responses:
+        '200': { description: OK }
+    put:
+      summary: Update current employee profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        '200': { description: Updated }

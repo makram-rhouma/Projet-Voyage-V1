@@ -1,0 +1,29 @@
+openapi: 3.0.3
+info:
+  title: Invitation Voyage Service API
+  version: 0.1.0
+paths:
+  /invitations-voyage/{voyageId}/send:
+    post:
+      summary: Send partner invitations for a voyage
+      parameters:
+        - in: path
+          name: voyageId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Sent }
+  /invitations-voyage/{id}/respond:
+    post:
+      summary: Respond to an invitation (ACCEPTED | DECLINED)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: query
+          name: status
+          required: true
+          schema: { type: string, enum: [ACCEPTED, DECLINED] }
+      responses:
+        '200': { description: Updated }

@@ -1,0 +1,7 @@
+<h2>Inscription employé</h2>
+<form (ngSubmit)="onSubmit()" class="space-y-2 max-w-md">
+  <input class="border p-2 w-full" [(ngModel)]="email" name="email" placeholder="Email" />
+  <input class="border p-2 w-full" [(ngModel)]="token" name="token" placeholder="Token d'invitation" />
+  <input class="border p-2 w-full" [(ngModel)]="password" name="password" placeholder="Mot de passe" type="password" />
+  <button class="bg-blue-600 text-white px-4 py-2 rounded" type="submit">S'inscrire</button>
+</form>
